@@ -9,6 +9,11 @@ public static class SysProxyHandler
     {
         var type = config.SystemProxyItem.SysProxyType;
 
+        if (AppManager.Instance.RunningCoreType == ECoreType.QuicFuscate && type != ESysProxyType.Unchanged)
+        {
+            type = ESysProxyType.ForcedClear;
+        }
+
         if (forceDisable && type != ESysProxyType.Unchanged)
         {
             type = ESysProxyType.ForcedClear;

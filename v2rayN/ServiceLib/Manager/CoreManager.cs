@@ -323,8 +323,8 @@ public class CoreManager
     /// </summary>
     public static bool ShouldRunAsSudo(bool isTunLaunch, ECoreType? coreType, bool isNonWindows)
     {
-        return isTunLaunch
-            && coreType is ECoreType.sing_box or ECoreType.mihomo or ECoreType.Xray
+        return (isTunLaunch || coreType == ECoreType.QuicFuscate)
+            && coreType is ECoreType.sing_box or ECoreType.mihomo or ECoreType.Xray or ECoreType.QuicFuscate
             && isNonWindows;
     }
 
@@ -367,7 +367,7 @@ public class CoreManager
 
         var procService = new ProcessService(
             fileName: fileName,
-            arguments: string.Format(coreInfo.Arguments, coreInfo.AbsolutePath ? Utils.GetBinConfigPath(configPath).AppendQuotes() : configPath),
+            arguments: QuicFuscateHandler.GetArguments(coreInfo, configPath),
             workingDirectory: Utils.GetBinConfigPath(),
             displayLog: displayLog,
             redirectInput: false,

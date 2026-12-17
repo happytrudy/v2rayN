@@ -70,6 +70,10 @@ public static class CoreConfigHandler
                 ret.Msg = message;
                 return ret;
             }
+            if (node.CoreType == ECoreType.QuicFuscate)
+            {
+                QuicFuscateHandler.BuildArguments(await File.ReadAllTextAsync(addressFileName));
+            }
             File.Copy(addressFileName, fileName);
             File.SetAttributes(fileName, FileAttributes.Normal); //Copy will keep the attributes of addressFileName, so we need to add write permissions to fileName just in case of addressFileName is a read-only file.
 

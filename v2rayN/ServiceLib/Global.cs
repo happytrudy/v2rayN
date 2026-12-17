@@ -709,6 +709,7 @@ public class Global
         { ECoreType.overtls, "ShadowsocksR-Live/overtls" },
         { ECoreType.shadowquic, "spongebob888/shadowquic" },
         { ECoreType.mieru, "enfein/mieru" },
+        { ECoreType.QuicFuscate, "Christopher-Schulze/QuicFuscate" },
         { ECoreType.v2rayN, "2dust/v2rayN" },
     };
 

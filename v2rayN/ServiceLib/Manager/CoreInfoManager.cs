@@ -292,6 +292,16 @@ public sealed class CoreInfoManager
                         { "MIERU_CONFIG_JSON_FILE", "{0}" },
                     },
                 },
+                new CoreInfo
+                {
+                    CoreType = ECoreType.QuicFuscate,
+                    CoreExes = [ "quicfuscate" ],
+                    Arguments = "",
+                    Url = GetCoreUrl(ECoreType.QuicFuscate),
+                    Match = "quicfuscate",
+                    VersionArg = "--version",
+                    AbsolutePath = true,
+                },
         ];
     }
 

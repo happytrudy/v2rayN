@@ -1,5 +1,7 @@
 # v2rayN
 
+This fork includes a QuicFuscate custom TUN core adapter. See `QuicFuscate.md` for setup and runtime requirements.
+
 ### A GUI client for Windows, Linux and macOS. Support [Xray](https://github.com/XTLS/Xray-core) and [sing-box](https://github.com/SagerNet/sing-box) and [others](https://github.com/2dust/v2rayN/wiki/List-of-supported-cores)
 
 [![CodeFactor](https://www.codefactor.io/repository/github/2dust/v2rayn/badge)](https://www.codefactor.io/repository/github/2dust/v2rayn)

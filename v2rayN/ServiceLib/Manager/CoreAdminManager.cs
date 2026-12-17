@@ -33,7 +33,10 @@ public class CoreAdminManager
     {
         StringBuilder sb = new();
         sb.AppendLine("#!/bin/bash");
-        var cmdLine = $"{fileName.AppendQuotes()} {string.Format(coreInfo.Arguments, Utils.GetBinConfigPath(configPath).AppendQuotes())}";
+        var arguments = coreInfo.CoreType == ECoreType.QuicFuscate
+            ? QuicFuscateHandler.GetArguments(coreInfo, configPath)
+            : string.Format(coreInfo.Arguments, Utils.GetBinConfigPath(configPath).AppendQuotes());
+        var cmdLine = $"{fileName.AppendQuotes()} {arguments}";
 
         // Passing environment variables to the sudo command, here it only xray or sing-box.
         if (coreInfo.Environment.Count > 0)

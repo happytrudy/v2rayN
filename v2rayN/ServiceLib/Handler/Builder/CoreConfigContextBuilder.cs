@@ -543,6 +543,10 @@ public class CoreConfigContextBuilder
     /// <returns>A SOCKS profile item or null if not needed</returns>
     private static ProfileItem? GetPreSocksItem(Config config, ProfileItem node, ECoreType coreType)
     {
+        if (coreType == ECoreType.QuicFuscate)
+        {
+            return null;
+        }
         ProfileItem? itemSocks = null;
         var enableLegacyProtect = config.TunModeItem.EnableLegacyProtect;
         if (node.ConfigType != EConfigType.Custom
